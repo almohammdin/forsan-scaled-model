@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توسيع نموذج مدرسة عالية الأداء في جميع أنحاء المملكة – مدارس الفرسان العالمية</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); padding: 20px; }
+        .container { max-width: 1200px; margin: auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        header { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 40%, #fbbf24 100%); color: white; padding: 50px 40px; text-align: center; position: relative; }
+        header h1 { font-size: 2.8em; font-weight: 900; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.35); }
+        header p { font-size: 1.15em; opacity: 0.96; }
+        .event-badge { display: inline-block; background: rgba(15,23,42,0.4); padding: 8px 20px; border-radius: 20px; margin-bottom: 18px; font-size: 0.95em; border: 1px solid rgba(248,250,252,0.25); }
+        .event-badge span { font-size: 0.9em; opacity: 0.9; }
+        .content { padding: 40px; }
+        .section { margin-bottom: 50px; }
+        .section-title { font-size: 2.0em; font-weight: 800; color: #1e3a8a; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 4px solid #1e3a8a; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -4px; right: 0; width: 110px; height: 4px; background: linear-gradient(90deg, #1e3a8a, #fbbf24); }
+        .speaker-card { background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 40%, #fef9c3 100%); padding: 25px; border-radius: 15px; margin-bottom: 20px; border-right: 6px solid #1e3a8a; transition: all 0.3s; }
+        .speaker-card:hover { transform: translateX(-5px); box-shadow: 0 10px 25px rgba(15,23,42,0.25); }
+        .speaker-icon { font-size: 3em; margin-bottom: 10px; }
+        .speaker-card h3 { color: #1e3a8a; font-size: 1.6em; margin-bottom: 8px; }
+        .position { color: #1d4ed8; font-weight: 700; font-size: 1.05em; margin-bottom: 5px; }
+        .company { color: #f59e0b; font-weight: 700; margin-bottom: 10px; }
+        .lead { line-height: 1.9; font-size: 1.05em; }
+        .key-points { list-style: none; margin-top: 10px; line-height: 1.9; }
+        .key-points li { margin-bottom: 8px; padding-right: 18px; position: relative; }
+        .key-points li::before { content: "•"; position: absolute; right: 0; top: 0; color: #1e3a8a; font-weight: 900; }
+        .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .topic-item { background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%); padding: 18px; border-radius: 12px; border-right: 4px solid #1e3a8a; line-height: 1.8; }
+        .subsection-title { font-size: 1.35em; font-weight: 800; color: #1e3a8a; margin-bottom: 12px; }
+        .quote-card { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 60%, #fbbf24 100%); color: white; padding: 22px; border-radius: 14px; margin-top: 15px; position: relative; line-height: 1.9; }
+        .quote-mark { font-size: 3.5em; position: absolute; top: 5px; right: 18px; opacity: 0.25; }
+        .stat-card { background: linear-gradient(135deg, #312e81 0%, #1d4ed8 40%, #facc15 100%); color: white; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+        .stat-card h4 { font-size: 1.4em; margin-bottom: 10px; }
+        .stat-card ul { list-style: none; line-height: 1.9; }
+        .stat-card li { padding: 4px 0; border-bottom: 1px solid rgba(248,250,252,0.25); }
+        .stat-card li:last-child { border-bottom: none; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+        .card { background: #f9fafb; border-radius: 12px; padding: 18px; border-right: 4px solid #1e3a8a; line-height: 1.8; }
+        .card h3 { font-size: 1.2em; color: #1e3a8a; margin-bottom: 8px; }
+        .card ul { list-style: none; padding-right: 0; }
+        .card li { margin-bottom: 6px; padding-right: 14px; position: relative; }
+        .card li::before { content: "–"; position: absolute; right: 0; top: 0; color: #9ca3af; }
+        .recommendations-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 15px; }
+        .recommendation-item { background: linear-gradient(135deg, #eff6ff 0%, #fef3c7 100%); padding: 18px; border-radius: 10px; border-right: 4px solid #f59e0b; line-height: 1.8; }
+        footer { background: #0f172a; color: white; padding: 30px; text-align: center; }
+        footer p { line-height: 1.9; }
+        a { color: #bfdbfe; }
+        @media (max-width: 768px) {
+            header { padding: 35px 20px; }
+            header h1 { font-size: 2.1em; }
+            .content { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+      <div class="container">
+        <header>
+          <div class="event-badge">
+            مؤتمر الاستثمار في التعليم - السعودية 2025<br>
+            <span>(Education Investment Saudi 2025 – Riyadh)</span>
+          </div>
+          <h1>توسيع نموذج مدرسة عالية الأداء في جميع أنحاء المملكة</h1>
+          <p>
+            ملخص مهني لجلسة قدمها
+            <strong>Christopher McKenzie</strong>، المشرف الأكاديمي على الأقسام الدولية في
+            <strong>مدارس الفرسان العالمية</strong>، حول كيفية بناء نموذج مدرسي عالي الأداء
+            يمكن توسيعه وتشغيله في مدن متعددة داخل المملكة مع الحفاظ على الجودة والهوية الثقافية.
+          </p>
+          <p style="margin-top:12px;font-size:0.95em;">
+            رابط المؤتمر:
+            <a href="https://www.linkedin.com/showcase/education-investment/posts/?feedView=all" target="_blank">
+              Education Investment Saudi – LinkedIn
+            </a>
+          </p>
+        </header>
+
+        <div class="content">
+          
+          <section class="section">
+            <h2 class="section-title">بيانات الجلسة</h2>
+            <div class="speaker-card">
+              <div class="speaker-icon">🎤</div>
+              <h3>معلومات أساسية</h3>
+              <p><strong>عنوان الجلسة:</strong> توسيع نموذج مدرسة عالية الأداء في جميع أنحاء المملكة <span style="opacity:0.85;">(Scaling a High-Performing School Model Across Saudi Arabia)</span></p>
+              <p><strong>المؤتمر:</strong> مؤتمر الاستثمار في التعليم - السعودية 2025 <span style="opacity:0.85;">(Education Investment Saudi – Riyadh)</span></p>
+              <p><strong>المتحدث الرئيسي:</strong> Christopher McKenzie – المشرف الأكاديمي على الأقسام الدولية في مدارس الفرسان العالمية (Ajaluna / Al Forsan International Schools)</p>
+              <p><strong>نطاق الإشراف:</strong> أكثر من 11,000 طالب في 4 مدارس عالمية ومسارين دوليين ضمن شبكة مدارس الفرسان.</p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">محور الجلسة والسؤال المركزي</h2>
+            <p class="lead">
+              تدور الجلسة حول سؤال عملي واضح:
+              <strong>كيف يمكن تحويل نموذج مدرسة ناجحة إلى نموذج قابل للتوسع في مدن متعددة داخل المملكة،
+              مع الحفاظ على الجودة الأكاديمية، والهوية الثقافية، والانضباط التشغيلي؟</strong>
+            </p>
+            <div class="quote-card">
+              <div class="quote-mark">“</div>
+              <p>
+                ركّز المتحدث على أن الهدف ليس تشغيل مدرسة واحدة مميزة، بل بناء
+                <strong>نموذج مدرسة</strong> يمكن نسخه وتشغيله في أكثر من مدينة، بحيث يشعر الزائر في الفرع الجديد
+                وكأنه فرع قديم يعمل منذ سنوات، رغم حداثة افتتاحه.
+              </p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">شبكة مدارس الفرسان: منطلق النموذج</h2>
+            <div class="stat-card">
+              <h4>ملامح الشبكة كما عُرضت في الجلسة</h4>
+              <ul>
+                <li>شبكة تضم <strong>7 مدارس</strong> في <strong>3 مدن</strong> داخل المملكة.</li>
+                <li><strong>4 مدارس عالمية</strong> + <strong>3 مدارس أهلية</strong>.</li>
+                <li>أكثر من <strong>16,000 طالب</strong> على مستوى الشبكة.</li>
+                <li>المتحدث يشرف مباشرة على ما يزيد عن <strong>11,000 طالب</strong> في المدارس العالمية والمسارات الدولية.</li>
+              </ul>
+            </div>
+            <p class="lead">
+              هذه الخلفية تفسر أن ما عُرض في الجلسة ليس نموذجًا نظريًا، بل خلاصة تجربة
+              تشغيل وتوسّع حقيقية عبر أكثر من مدينة وفرع ضمن شبكة <strong>مدارس الفرسان العالمية</strong>.
+            </p>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">الإطار المرجعي: نموذج McKinsey 7S</h2>
+            <p class="lead">
+              اعتمد المتحدث إطار <strong>McKinsey 7S</strong> كعدسة لتحليل نموذج مدارس الفرسان
+              وكيفية جعله قابلًا للتوسع، وركّز على أن قوة النموذج تأتي من اتساق
+              <strong>الاستراتيجية، الهيكل، الأنظمة، أسلوب القيادة، الكفاءات، الكوادر، والقيم المشتركة</strong>
+              عبر جميع الفروع.
+            </p>
+            <div class="topics-grid" style="margin-top:15px;">
+              <div class="topic-item">
+                <div class="subsection-title">العناصر السبعة في الإطار</div>
+                <ul class="key-points">
+                  <li>Strategy – الاستراتيجية.</li>
+                  <li>Structure – الهيكل التنظيمي والحَوْكمة.</li>
+                  <li>Systems – الأنظمة والتشغيل.</li>
+                  <li>Style – أسلوب القيادة والثقافة القيادية.</li>
+                  <li>Staff – الكوادر والموارد البشرية.</li>
+                  <li>Skills – المهارات وبناء القدرات.</li>
+                  <li>Shared Values – القيم المشتركة (في مركز النموذج).</li>
+                </ul>
+              </div>
+              <div class="topic-item">
+                <div class="subsection-title">ما الذي أرادوا بناءه؟</div>
+                <p>
+                  أوضح المتحدث أن هدفهم كان تصميم <strong>نموذج مدرسي</strong> يمكن توسيعه مع الحفاظ على جوهره
+                  ليكون:
+                </p>
+                <ul class="key-points">
+                  <li><strong>قوي أكاديميًا</strong> – نتائج طلابية عالية وجودة تعليم.</li>
+                  <li><strong>منضبط تشغيليًا</strong> – عمليات واضحة ومنظمة.</li>
+                  <li><strong>متجذر ثقافيًا</strong> – الطلاب يعرفون هويتهم ولغتهم وانتماءهم.</li>
+                  <li><strong>قابل للتكرار عبر المدن</strong> – نموذج يعمل في الرياض كما يعمل في جدة.</li>
+                  <li><strong>مستدام ماليًا</strong> – يراعي متطلبات المديرين الماليين.</li>
+                  <li><strong>جاذبًا للآباء والمستثمرين</strong> – قيمة مضافة واضحة لأولياء الأمور وأصحاب رأس المال.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">أولًا: الاستراتيجية – نموذج مجموعة مدارس وليس مدرسة منفردة</h2>
+            <p class="lead">
+              أشار المتحدث إلى أنهم درسوا تجارب <strong>مجموعات المدارس</strong> عالميًا
+              ورأوا قوة هذا النموذج في:
+            </p>
+            <ul class="key-points">
+              <li>إتاحة التوسع (Scaling) بطريقة منظمة.</li>
+              <li>ضمان أن يخدم التوسع أهداف المملكة ورؤية 2030.</li>
+              <li>القدرة على تقديم أفضل ما يمكن للطلاب مع نمو الشبكة.</li>
+            </ul>
+            <div class="quote-card">
+              <div class="quote-mark">“</div>
+              <p>
+                المتحدث عبّر عن قناعته الشخصية بأن <strong>أفضل نموذج</strong> للعمل في قطاع التعليم
+                هو نموذج <strong>مجموعة المدارس</strong> ذات النموذج الموحد، بدل المدارس المنفردة
+                التي يعمل كل منها بشكل مستقل، وهو ما تجسّده عمليًا شبكة <strong>مدارس الفرسان العالمية</strong> في المملكة.
+              </p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">ثانيًا: الهيكل (Structure) – حوكمة تدعم التوسع</h2>
+            <p class="lead">
+              اعتبر المتحدث أن <strong>الهيكل الحوكمي</strong> ربما يكون
+              <strong>العنصر الأهم</strong> في القدرة على التوسع عبر مدن متعددة.
+            </p>
+            <ul class="key-points">
+              <li>الحاجة إلى نموذج حوكمة قوي يدعم <strong>التعاون</strong> بين الفروع.</li>
+              <li>هيكل يتناسب مع شبكة متعددة الفروع ويضمن <strong>الاتساق التشغيلي</strong>.</li>
+              <li>وضوح الأدوار والمسؤوليات، وسلسلة قيادة واضحة: <strong>من يملك قرار ماذا؟</strong></li>
+            </ul>
+            <p class="lead">
+              هذا الوضوح في الحوكمة سمح لهم باتخاذ قرارات متسقة عند فتح فروع جديدة
+              وعدم الاعتماد على وجود شخص واحد في مدينة معيّنة لحل كل الإشكالات.
+            </p>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">ثالثًا: الأنظمة (Systems) – تشغيل بسيط وقابل للتكرار</h2>
+            <p class="lead">
+              وصف المتحدث الأنظمة التشغيلية بأنها <strong>نظام التشغيل</strong> (Operating System)
+              للشبكة كلها، وشدّد على ثلاثة شروط للنظام الناجح:
+            </p>
+            <ul class="key-points">
+              <li>أن يكون <strong>بسيطًا</strong>، <strong>موحّدًا</strong>، و<strong>قابلاً للتكرار</strong> عبر الفروع.</li>
+              <li>أن يُصمَّم من خلال <strong>تخطيط وتجريب وتحسين متعمّد</strong> وليس قرارات عشوائية.</li>
+              <li>أن يكون قابلاً للمتابعة مركزيًا عبر <strong>البيانات ولوحات المؤشرات (Dashboards)</strong>.</li>
+            </ul>
+            <p class="lead">
+              مثال عملي ذكره المتحدث هو تجربة نظام <strong>iXL</strong>؛ إذ لم يتم نشره على
+              11,000 طالب و20,000 ولي أمر دفعة واحدة، بل طُبِّق أولًا كـ<strong>تجربة (Pilot)</strong>
+              ثم استُخدم كنقطة انطلاق للتوسّع المدروس.
+            </p>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">رابعًا: القيم المشتركة (Shared Values) – الغراء الذي يحمي النموذج</h2>
+            <p class="lead">
+              تحدّث المتحدث عن <strong>القيم غير القابلة للتفاوض</strong> التي اكتشفوها عبر نقاشات
+              أحيانًا كانت متوترة، لكنها ضرورية لتحديد ما هو مقبول وما هو مرفوض
+              داخل الشبكة.
+            </p>
+            <ul class="key-points">
+              <li>توقعات واضحة لسلوك القيادات والمعلمين والمهنيين.</li>
+              <li>طبقة حماية تمنع <strong>انحراف النموذج</strong> مع فتح فروع جديدة.</li>
+              <li>التركيز على أن يعرف الطالب <strong>من هو</strong>، سواء كان سعوديًا أو من الطلاب الوافدين،
+                  وأن يشعر الجميع بالترحيب والانتماء للنظام المدرسي.</li>
+            </ul>
+            <div class="quote-card">
+              <div class="quote-mark">“</div>
+              <p>
+                أشار المتحدث إلى أن القيم المشتركة هي <strong>أصعب العناصر في القياس والتوسيع</strong>،
+                لكنها في الوقت نفسه <strong>الأكثر أهمية</strong> لاستدامة النموذج على المدى الطويل، خصوصًا
+                إذا كانت هوية المدرسة جزءًا من صورتها أمام المجتمع، كما هو الحال في <strong>مدارس الفرسان العالمية</strong>.
+              </p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">خامسًا: المهارات (Skills) – تطوير من يقود النموذج</h2>
+            <p class="lead">
+              داخل الشبكة يوجد ما بين <strong>300–400 معلم</strong>، ومع هذا الحجم تصبح
+              <strong>برامج تطوير القيادات</strong> ضرورة وليست رفاهية.
+            </p>
+            <ul class="key-points">
+              <li>تحديد الأشخاص الرئيسيين القادرين على تجسيد أفضل الممارسات في الفروع.</li>
+              <li>إشراك قادة الفروع الرئيسة في تصميم وترسيخ الأنظمة.</li>
+              <li>تقديم تطوير مهني موجه لبناء المهارات اللازمة لتشغيل النموذج والمحافظة عليه.</li>
+              <li>توفير الأدوات والتوجيه والقدرة للمعلمين والقيادات حتى ينفّذوا ما هو متوقع منهم.</li>
+              <li>وجود <strong>خط رؤية واضح</strong> بين ما يريدون رؤيته في الفصول وطريقة تدريب ودعم المعلمين للوصول إليه.</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">سادسًا: الكوادر (Staff) – التوظيف، التوزيع، والاستبقاء</h2>
+            <p class="lead">
+              أوضح المتحدث أن جودة النموذج تعتمد بشكل مباشر على وجود
+              <strong>الشخص المناسب في المكان المناسب</strong>، وأن أي خلل في هذا الجانب
+              ينعكس سلبًا على المدارس والطلاب.
+            </p>
+            <ul class="key-points">
+              <li>الانتقال من الاعتماد على توظيف خارجي فقط إلى <strong>النظر إلى الداخل</strong>
+                  وترقية الكفاءات الموجودة.</li>
+              <li>وجود برامج تطوير قيادي تتيح مسار نمو من معلم إلى قائد وسط ثم إلى قيادة أعلى.</li>
+              <li>تمكين الفرق من القيادة ضمن <strong>حدود واضحة</strong> وتوقّعات محددة وKPIs معروفة.</li>
+              <li>التأكيد على أن التعاون يتم ضمن إطار منظم وهيكلي، <strong>وليس في حالة فوضى</strong>.</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">سابعًا: أسلوب القيادة (Style) – البيانات قبل الرأي</h2>
+            <p class="lead">
+              لخّص المتحدث أسلوب القيادة في العبارة المحورية:
+              <strong>“Data is always before opinion.”</strong>
+            </p>
+            <ul class="key-points">
+              <li>عند سؤال أي قائد عن مستوى فصل معيّن، الإجابة المقبولة ليست
+                  <strong>“كل شيء بخير”</strong>، بل:
+                  <br>هذا هو آخر ما أظهرته النتائج، هذه نقاط القوة، وهذه التحديات،
+                  وهذه الإجراءات، وهذا ما يمكن تعميمه على صفوف أخرى.</li>
+              <li>القرارات مرتبطة مباشرة بمخرجات الطلاب والـ KPIs، وليس بالانطباعات الذاتية.</li>
+              <li>أسلوب تواصل منضبط وواضح يسمح بقرارات سريعة مبنية على الأدلة.</li>
+              <li>تشجيع التفكير <strong>الحلولي (Solution-focused)</strong> بدل التركيز على المشكلة فقط.</li>
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">تطبيق عملي: من توحيد الفروع إلى افتتاح جدة</h2>
+            <p class="lead">
+              عرض المتحدث تسلسلًا زمنيًا يوضح كيف استُخدم النموذج في التوسع:
+            </p>
+            <ul class="key-points">
+              <li><strong>2021:</strong> توحيد فرعي <strong>Ishbar</strong> و<strong>Rakah</strong>
+                  تحت نموذج أكاديمي وتشغيلي واحد.</li>
+              <li><strong>2022:</strong> استخدام هذا النموذج لإطلاق فرع جديد (Qiawan) وفق الأنظمة والحوكمة نفسها.</li>
+              <li><strong>2025:</strong> افتتاح فرع جدة بنفس النموذج، مع قدرة سريعة على المواءمة والاتساق.</li>
+            </ul>
+            <div class="stat-card">
+              <h4>فرع جدة كنقطة إثبات للنموذج</h4>
+              <ul>
+                <li>افتُتح الفرع في جدة باستخدام <strong>نفس النموذج</strong> دون تعديل جوهري.</li>
+                <li>سجّل الفرع أكثر من <strong>850 طالبًا</strong> من اليوم الأول.</li>
+                <li>رغم أن الفصل الدراسي الأول لم يكتمل بعد، يشعر الزائر وكأن المدرسة تعمل منذ سنوات.</li>
+                <li>بُعد الفرع عن المقر الرئيسي في الرياض <strong>لم يؤثر على الأداء</strong> كما كان يُخشى في البداية.</li>
+              </ul>
+            </div>
+            <p class="lead">
+              هذا المثال استخدمه المتحدث كدليل عملي على أن النموذج قابل للتكرار
+              وأن نجاحه لا يعتمد على وجود صاحب القرار في المدينة نفسها يوميًا، بل
+              على قوة الهيكل والأنظمة والقيم المشتركة في شبكة <strong>مدارس الفرسان العالمية</strong>.
+            </p>
+          </section>
+
+          <section class="section">
+            <h2 class="section-title">خلاصة الدروس العملية من التجربة</h2>
+            <div class="recommendations-list">
+              <div class="recommendation-item">
+                <div class="subsection-title">1) قوة النموذج في اتساقه</div>
+                <p>
+                  ما عُرض في الجلسة يبيّن أن نجاح التوسع لا يعتمد على “مدرسة مميزة” في مدينة واحدة،
+                  بل على <strong>نموذج مدرسي موحد</strong> يتكرر في كل فرع مع نفس المعايير الأكاديمية
+                  والتشغيلية والقيمية كما هو الحال في <strong>مدارس الفرسان العالمية</strong>.
+                </p>
+              </div>
+              <div class="recommendation-item">
+                <div class="subsection-title">2) الحوكمة أولًا</div>
+                <p>
+                  وضوح الحوكمة وسلسلة القيادة هو ما سمح لهم بفتح فرع في جدة دون أن يتأثر
+                  الأداء بغياب المتحدث عن المدينة، رغم وجوده في الرياض معظم الوقت.
+                </p>
+              </div>
+              <div class="recommendation-item">
+                <div class="subsection-title">3) البيانات قبل الانطباعات</div>
+                <p>
+                  تبنّي مبدأ <strong>“Data before opinion”</strong> جعل الحديث عن جودة التعليم
+                  مرتبطًا بنتائج وحقائق وإجراءات واضحة، وليس بردود عامة من نوع
+                  “الوضع جيد وكل شيء بخير”.
+                </p>
+              </div>
+              <div class="recommendation-item">
+                <div class="subsection-title">4) القيم ليست شعارًا</div>
+                <p>
+                  النقاشات المتوترة أحيانًا حول القيم غير القابلة للتفاوض تكشف أن
+                  <strong>القيم المشتركة</strong> تُدار بجدية داخل الشبكة، وهي جزء من حماية الهوية
+                  مع توسع النموذج جغرافيًا.
+                </p>
+              </div>
+              <div class="recommendation-item">
+                <div class="subsection-title">5) بناء القيادات من الداخل</div>
+                <p>
+                  الاستثمار في برامج تطوير قيادي داخلي، وربط الصلاحيات بحدود واضحة وKPIs،
+                  سمح بخلق قادة قادرين على حمل النموذج إلى فروع جديدة دون الاعتماد الدائم
+                  على قيادة مركزية واحدة.
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <footer>
+          <p>
+            أُعدَّ هذا الملخص بالاعتماد على ما ورد في الجلسة من مداخلات المتحدث
+            Christopher McKenzie، والشرائح المعروضة، والنصوص المنقولة حرفيًا أثناء العرض،
+            مع إعادة تنظيم المحتوى في إطار مهني واضح يسهّل على القارئ فهم نموذج
+            مدارس الفرسان العالمية في توسيع مدرسة عالية الأداء عبر مدن المملكة.
+          </p>
+          <p style="margin-top:10px;font-size:0.95em;">
+            إعداد: نايف المحمدي –
+            <a href="https://www.linkedin.com/in/naif-almohammdi/" target="_blank">حساب لينكدإن</a>
+          </p>
+        </footer>
+      </div>
+    </div>
+</body>
+</html>
